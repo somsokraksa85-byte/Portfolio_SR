@@ -15,7 +15,8 @@
 }
 
 .dark {
-  --background: #0a0a0a;
+  color-scheme: dark;
+  --background: #121316;
   --foreground: #ededed;
 }
 
@@ -32,4 +33,218 @@ html {
 }
 html::-webkit-scrollbar {
   display: none; /* Chromium, Safari */
+}
+
+/* Suit-up: plates fly in, then the lights ignite. */
+.armor-plate {
+  animation: armor-plate 520ms cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+.armor-ignite {
+  animation: armor-ignite 700ms linear 1450ms backwards;
+}
+@keyframes armor-plate {
+  from {
+    opacity: 0;
+    transform: var(--from);
+  }
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes armor-ignite {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  30% {
+    opacity: 0.15;
+  }
+  55%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .armor-plate,
+  .armor-ignite {
+    animation: none;
+  }
+}
+
+/*
+ * Scroll slides: .fade-scroll glides in when it enters the screen and back out
+ * when it leaves (ScrollSlides.tsx sets data-slide). It moves up by default;
+ * add .from-left or .from-right to come in from the side. .fade-away (hero)
+ * drifts off with the scroll. Without JavaScript everything is simply visible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .fade-scroll {
+    --side: min(16vw, 180px);
+    transition:
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, translate;
+  }
+  .fade-scroll[data-slide="below"] {
+    opacity: 0;
+    translate: 0 80px;
+  }
+  .fade-scroll[data-slide="above"] {
+    opacity: 0;
+    translate: 0 -80px;
+  }
+  .from-left:is([data-slide="below"], [data-slide="above"]) {
+    translate: calc(-1 * var(--side)) 0;
+  }
+  .from-right:is([data-slide="below"], [data-slide="above"]) {
+    translate: var(--side) 0;
+  }
+  @supports (animation-timeline: view()) {
+    .fade-away {
+      animation: fade-away ease-in-out forwards;
+      animation-timeline: view();
+      animation-range: exit 10% exit 95%;
+    }
+  }
+}
+@keyframes fade-away {
+  to {
+    opacity: 0;
+    translate: 0 -60px;
+  }
+}
+
+/* Education: the ring around the map turns slowly. */
+@media (prefers-reduced-motion: no-preference) {
+  .ring-turn {
+    animation: ring-turn 90s linear infinite;
+  }
+}
+@keyframes ring-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Contact: a chat message pops in from its speaker's corner. */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-in {
+    animation: chat-in 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .chat-in + .chat-in {
+    animation-delay: 220ms;
+  }
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+
+/* Contact helper: bobs, blinks, waves and looks at the pointer. */
+.helper-look {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform 160ms ease-out;
+}
+.helper-wave {
+  transform-origin: 134px 154px;
+}
+.helper-blink {
+  transform-origin: 100px 85px;
+}
+.helper-heart {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .helper-bob {
+    animation: helper-bob 3.2s ease-in-out infinite;
+  }
+  .helper-wave {
+    animation: helper-wave 4.8s ease-in-out infinite;
+  }
+  .helper-blink {
+    animation: helper-blink 4.2s linear infinite;
+  }
+  .helper-heart {
+    animation: helper-heart 1.8s ease-out 2;
+  }
+  .topic:hover .topic-icon {
+    animation: topic-wiggle 500ms ease-in-out;
+  }
+}
+@keyframes helper-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes helper-wave {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+  8%,
+  24%,
+  40% {
+    transform: rotate(-34deg);
+  }
+  16%,
+  32% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes helper-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes helper-heart {
+  0% {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -26px;
+  }
+}
+@keyframes topic-wiggle {
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Light/dark switch: the new theme opens as a circle from the button. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-open 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes theme-open {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
 }

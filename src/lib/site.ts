@@ -1,12 +1,14 @@
-import type { NavLink } from "@/types";
+import type { Job, NavLink, School } from "@/types";
 
 /** Single source of truth for site-wide text and links. */
 export const site = {
   name: "Som Sokraksa",
+  names: "<Som Sokraksa/>",
   tagline: "Developer & 3D enthusiast building things for the web.",
-  email: "you@example.com",
+  email: "somsokraksa534@gmail.com",
   nav: [
     { href: "#about", label: "About" },
+    { href: "#education", label: "Education" },
     { href: "#skills", label: "Skills" },
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
@@ -15,15 +17,13 @@ export const site = {
   // Edit these to your real details — they drive the hero.
   hero: {
     photo: "/Raksa.png",
-    // Alternate "Iron Man" portrait for the switch. Drop a transparent PNG here.
-    photoAlt: "/Raksa_ironman.png",
     location: "Phnom Penh, Cambodia",
     role: "SETEC INSTITUTE",
     focus: "Software Developer",
     currentlyRole: "Software Developer",
     currentlyOrg: "Building the Human Resource Management System",
     latestMeta: "WEB · 2026",
-    skills: "23",
+    skills: "24",
     years: "1",
   },
   // About section — edit freely.
@@ -35,11 +35,38 @@ export const site = {
       "I care about clean code, thoughtful UI/UX, and bringing interfaces to life with 3D and motion — always learning and leveling up, suit-up style.",
     ],
   },
+  // Work experience, newest first. Optional: period, location, points: ["…"].
+  experience: [
+    {
+      role: "Full Stack Developer",
+      company: "EZE 1.1",
+      summary:
+        "I handle the Human Resource Management System, working on both sides of it: the interface people use, and the APIs and data behind it.",
+    },
+  ] as Job[],
+  // Education, newest first. Optional: degree, period, location.
+  education: [
+    {
+      school: "SETEC Institute",
+      logo: "/setec-logo.png",
+      status: "Currently studying",
+      map: { lat: 11.5681528, lon: 104.8946454 },
+      location: "Phnom Penh, Cambodia",
+      summary:
+        "I study at SETEC Institute while building real web applications, so what I learn goes straight into my projects.",
+    },
+  ] as School[],
+  // The three plates beside the experience, top to bottom.
+  stackLayers: [
+    { name: "Interface", tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+    { name: "API", tools: ["Laravel", "PHP"] },
+    { name: "Data", tools: ["PostgreSQL", "MySQL", "Docker"] },
+  ],
   // Skills grouped into areas. `slug` is a Simple Icons slug (cdn.simpleicons.org).
   skillGroups: [
     {
       eyebrow: "Frontend",
-      title: "Frontend Development",
+      title: "Frontend and App Development",
       desc: "Building interfaces people actually enjoy using — responsive, accessible and fast.",
       items: [
         { name: "React", slug: "react" },
@@ -49,6 +76,7 @@ export const site = {
         { name: "JavaScript", slug: "javascript" },
         { name: "HTML", slug: "html5" },
         { name: "C++", slug: "cplusplus" },
+        { name: "React Native", slug: "react" },
       ],
     },
     {
