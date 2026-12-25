@@ -9,6 +9,8 @@ import { useEffect } from "react";
  */
 export default function ScrollSlides() {
   useEffect(() => {
+    // Sections are stacked and tall on small screens, so wait until more shows.
+    const small = matchMedia("(width < 64rem)").matches;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -20,7 +22,7 @@ export default function ScrollSlides() {
               : "below";
         }
       },
-      { rootMargin: "-10% 0px -10% 0px" },
+      { rootMargin: small ? "-10% 0px -28% 0px" : "-10% 0px -10% 0px" },
     );
     document.querySelectorAll(".fade-scroll").forEach((el) => io.observe(el));
     return () => io.disconnect();

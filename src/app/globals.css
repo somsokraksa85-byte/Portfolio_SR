@@ -85,6 +85,7 @@ html::-webkit-scrollbar {
   }
   .fade-scroll {
     --side: min(16vw, 180px);
+    --rise: 80px;
     transition:
       opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
       translate 1200ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -92,11 +93,18 @@ html::-webkit-scrollbar {
   }
   .fade-scroll[data-slide="below"] {
     opacity: 0;
-    translate: 0 80px;
+    translate: 0 var(--rise);
   }
   .fade-scroll[data-slide="above"] {
     opacity: 0;
-    translate: 0 -80px;
+    translate: 0 calc(-1 * var(--rise));
+  }
+  /* Phones and tablets: a longer slide, so it reads on a narrow screen. */
+  @media (width < 64rem) {
+    .fade-scroll {
+      --side: min(45vw, 260px);
+      --rise: 130px;
+    }
   }
   .from-left:is([data-slide="below"], [data-slide="above"]) {
     translate: calc(-1 * var(--side)) 0;
