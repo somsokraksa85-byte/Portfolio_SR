@@ -17,9 +17,9 @@ export const projects: Project[] = [
     image: "/project/Find Job banner@2x.png",
     type: "Full-stack web app",
     year: "2026",
-    status: "In development",
+    status: "Live",
     stack: ["React", "Tailwind CSS", "Laravel", "PHP", "MySQL"],
-    href: "soon", // paste the live demo address here
+    href: "https://orkas.onrender.com",
     repo: "https://github.com/somsokraksa534-afk/ETEC_JOB",
   },
   {
