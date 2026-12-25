@@ -20,7 +20,7 @@ export const projects: Project[] = [
     status: "Live",
     stack: ["React", "Tailwind CSS", "Laravel", "PHP", "MySQL"],
     href: "https://orkas.onrender.com",
-    repo: "https://github.com/somsokraksa534-afk/ETEC_JOB",
+    repo: "https://github.com/somsokraksa85-byte/Find-Job",
   },
   {
     title: "E-Commerce Shop",
